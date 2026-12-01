@@ -3,26 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Compétences BTS SIO SISR — Mathys Policarpe</title>
-    <meta name="description" content="Tableau de synthèse des compétences B1, B2 et B3 du BTS SIO SISR.">
+    <title>Tableau de synthèse E5 — BTS SIO SISR — Mathys Policarpe</title>
+    <meta name="description" content="Tableau de synthèse officiel de l'épreuve E5 du BTS SIO option SISR de Mathys Policarpe.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Caveat:wght@400..700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        .blocs { display: grid; gap: 40px; margin-top: 40px; }
-        .bloc { background: var(--card); border: 1px solid var(--bd); border-radius: 8px; padding: 35px 30px; }
-        .bloc h2 { font-family: var(--giant); font-size: 2.2rem; color: var(--y); text-transform: uppercase; border-bottom: 2px solid #333; padding-bottom: 12px; margin-bottom: 25px; }
-        .comp-item { margin-bottom: 25px; }
-        .comp-item:last-child { margin-bottom: 0; }
-        .comp-item h3 { font-size: 1.1rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; line-height: 1.3; }
-        .comp-item h3 span { background: var(--y); color: #000; padding: 4px 10px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
-        .comp-item .projs-lies { display: flex; gap: 10px; flex-wrap: wrap; margin-left: 55px; }
-        .comp-item .projs-lies a { text-decoration: none; border: 1px solid #444; padding: 6px 14px; border-radius: 50px; font-size: 0.85rem; color: #ccc; transition: 0.3s; }
-        .comp-item .projs-lies a:hover { background: var(--y); color: #000; border-color: var(--y); font-weight: 600; }
-        @media (max-width: 768px) {
-            .comp-item h3 { align-items: flex-start; flex-direction: column; gap: 8px; }
-            .comp-item .projs-lies { margin-left: 0; }
+        .e5-header {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin: 30px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .e5-header div b {
+            display: block;
+            color: var(--y);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .e5-header div span {
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .e5-wrap {
+            overflow-x: auto;
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .e5-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 960px;
+            font-size: 0.88rem;
+        }
+        .e5-table th,
+        .e5-table td {
+            border: 1px solid #2e2e2e;
+            padding: 12px 10px;
+            vertical-align: middle;
+        }
+        .e5-table thead th {
+            background: #141414;
+            color: var(--y);
+            font-weight: 700;
+            text-align: center;
+        }
+        .e5-table thead th.left {
+            text-align: left;
+            min-width: 280px;
+        }
+        .e5-table thead tr.sub-th th {
+            font-size: 0.78rem;
+            color: #ddd;
+            background: #1a1a1a;
+            font-weight: 500;
+            line-height: 1.35;
+            min-width: 115px;
+        }
+        .e5-table thead tr.sub-th th strong {
+            display: block;
+            color: var(--y);
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+        .e5-cat td {
+            background: #222;
+            color: var(--y);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.82rem;
+            padding: 10px 14px;
+        }
+        .e5-proj-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+            transition: color 0.2s;
+        }
+        .e5-proj-link:hover {
+            color: var(--y);
+        }
+        .e5-proj-stack {
+            display: block;
+            color: #888;
+            font-size: 0.78rem;
+        }
+        .e5-period {
+            text-align: center;
+            color: #bbb;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        .e5-check {
+            text-align: center;
+        }
+        .chk-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 5px;
+            border: 1px solid #3d3d3d;
+            background: #121212;
+            color: transparent;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+        .chk-box.on {
+            background: var(--y);
+            border-color: var(--y);
+            color: #000;
+        }
+        .e5-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        @media print {
+            body, .e5-wrap, .e5-header {
+                background: #fff !important;
+                color: #000 !important;
+                border-color: #999 !important;
+            }
+            .e5-table th, .e5-table td {
+                border-color: #666 !important;
+                color: #000 !important;
+                background: #fff !important;
+            }
+            .e5-cat td {
+                background: #eee !important;
+                color: #000 !important;
+            }
+            .e5-table thead tr.sub-th th strong,
+            .e5-header div b,
+            .e5-proj-link {
+                color: #000 !important;
+            }
+            .chk-box {
+                border: 1px solid #000 !important;
+                background: #fff !important;
+            }
+            .chk-box.on {
+                background: #000 !important;
+                color: #fff !important;
+            }
+            .e5-actions {
+                display: none !important;
+            }
         }
     </style>
 </head>
@@ -33,7 +176,7 @@
         </div>
         <a href="index.html" class="logo">Mathys</a>
         <div class="nav-r">
-            <a href="competences-bts.html" class="pill out">Block</a>
+            <a href="competences-bts.html" class="pill out">Tableau E5</a>
             <a href="veille.html" class="pill out">Veille</a>
             <a href="index.html#/contact" class="pill">Contact</a>
         </div>
@@ -42,57 +185,119 @@
     <div class="menu">
         <ul>
             <li><a href="index.html#/">Accueil</a></li>
-            <li><a href="competences-bts.html">Compétences BTS</a></li>
+            <li><a href="competences-bts.html">Tableau E5 (BTS SIO)</a></li>
             <li><a href="index.html#/projets">Projets &amp; Labs</a></li>
             <li><a href="veille.html">Veille Cyber</a></li>
             <li><a href="index.html#/contact">Contact</a></li>
         </ul>
     </div>
 
-    <main class="proj" style="max-width:1000px">
+    <main class="proj" style="max-width:1280px">
         <a class="back" href="index.html">← Retour à l'accueil</a>
-        <span class="tag" style="display:block;margin-top:20px">Référentiel SISR</span>
-        <h1>Skill Block B</h1>
-        <p class="intro">Synthèse des compétences du BTS SIO mobilisées lors de mes projets professionnels et laboratoires.</p>
+        <span class="tag" style="display:block;margin-top:20px">Épreuve E5 — Support et mise à disposition de services informatiques</span>
+        <h1>Tableau de synthèse E5</h1>
+        <p class="intro">Tableau officiel des réalisations professionnelles et des compétences du Bloc 1 mobilisées durant le cursus BTS SIO option SISR.</p>
 
-        <div class="blocs" id="blocs-container"></div>
+        <div class="e5-header">
+            <div>
+                <b>Candidat</b>
+                <span>Mathys Policarpe</span>
+            </div>
+            <div>
+                <b>Formation</b>
+                <span>BTS SIO — Option SISR (2e année · Alternance)</span>
+            </div>
+            <div>
+                <b>Centre de formation</b>
+                <span>ENSITECH Nantes</span>
+            </div>
+            <div>
+                <b>Portfolio numérique</b>
+                <span>https://nvlmanjiro.github.io/</span>
+            </div>
+        </div>
+
+        <div class="e5-actions">
+            <button type="button" class="pill" onclick="window.print()">🖨 Imprimer / Exporter le tableau E5 en PDF</button>
+            <a href="index.html#/projets" class="pill out">Consulter les fiches projets</a>
+        </div>
+
+        <div class="e5-wrap">
+            <table class="e5-table">
+                <thead>
+                    <tr>
+                        <th rowspan="2" class="left">Réalisations professionnelles<br><small style="color:#999;font-weight:400">(intitulé et liste des documents associés)</small></th>
+                        <th rowspan="2">Période</th>
+                        <th colspan="6">Compétences du Bloc 1 — Support et mise à disposition de services informatiques</th>
+                    </tr>
+                    <tr class="sub-th">
+                        <th><strong>B1.1</strong>Gérer le patrimoine informatique</th>
+                        <th><strong>B1.2</strong>Répondre aux incidents et aux demandes d'assistance et d'évolution</th>
+                        <th><strong>B1.3</strong>Développer la présence en ligne de l'organisation</th>
+                        <th><strong>B1.4</strong>Travailler en mode projet</th>
+                        <th><strong>B1.5</strong>Mettre à disposition des utilisateurs un service informatique</th>
+                        <th><strong>B1.6</strong>Organiser son développement professionnel</th>
+                    </tr>
+                </thead>
+                <tbody id="e5-body"></tbody>
+            </table>
+        </div>
     </main>
 
-    <footer>© Mathys Policarpe — Portfolio BTS SIO SISR · <a href="index.html" style="color: var(--y);">Mentions légales &amp; Confidentialité</a></footer>
+    <footer>© Mathys Policarpe — Portfolio BTS SIO SISR (2e année · Alternance Ensitech Nantes) · <a href="index.html" style="color: var(--y);">Mentions légales &amp; Confidentialité</a></footer>
 
     <script src="projects.js"></script>
     <script src="script.js"></script>
     <script src="gt.js"></script>
     <script>
-        /* Définition des blocs selon le référentiel */
-        const blocs = {
-            "B1": { title: "Bloc 1 : Support et mise à disposition de services", keys: ["B1.1", "B1.2", "B1.4", "B1.6"] },
-            "B2": { title: "Bloc 2 : Administration des systèmes et réseaux", keys: ["B2.1", "B2.2", "B2.3"] },
-            "B3": { title: "Bloc 3 : Cybersécurité des services informatiques", keys: ["B3.1", "B3.3", "B3.4"] }
-        };
+        const cols = ["B1.1", "B1.2", "B1.3", "B1.4", "B1.5", "B1.6"];
 
-        let html = "";
-        for (const [id, bloc] of Object.entries(blocs)) {
-            html += `<div class="bloc"><h2>${bloc.title}</h2>`;
-            bloc.keys.forEach(k => {
-                if (SKL[k]) {
-                    const projs = P.filter(p => p.skills.includes(k));
-                    let projHtml = "";
-                    if (projs.length > 0) {
-                        projHtml = `<div class="projs-lies">${projs.map(p => `<a href="index.html#/p/${p.id}">${p.title}</a>`).join('')}</div>`;
-                    } else {
-                        projHtml = `<div class="projs-lies"><span style="color:#666; font-size:0.85rem; padding: 6px 0;">En cours d'acquisition...</span></div>`;
-                    }
-                    html += `
-                    <div class="comp-item">
-                        <h3><span>${k}</span> ${SKL[k]}</h3>
-                        ${projHtml}
-                    </div>`;
-                }
-            });
-            html += `</div>`;
+        function renderRows(list) {
+            return list.map(p => {
+                const checks = cols.map(c => {
+                    const has = p.skills.includes(c);
+                    return `<td class="e5-check"><span class="chk-box ${has ? "on" : ""}" aria-label="${has ? "Acquis" : "Non mobilisé"}">${has ? "✓" : ""}</span></td>`;
+                }).join("");
+                return `
+                    <tr>
+                        <td>
+                            <a class="e5-proj-link" href="index.html#/p/${p.id}">${p.title} →</a>
+                            <span class="e5-proj-stack">${p.stack}</span>
+                        </td>
+                        <td class="e5-period">${p.e5Period || "2025 – 2026"}</td>
+                        ${checks}
+                    </tr>
+                `;
+            }).join("");
         }
-        document.getElementById("blocs-container").innerHTML = html;
+
+        const formationProjs = P.filter(p => p.e5Context !== "pro");
+        const proProjs = P.filter(p => p.e5Context === "pro");
+
+        let tbodyHtml = `<tr class="e5-cat"><td colspan="8">Réalisations en milieu de formation (Ensitech Nantes)</td></tr>`;
+        tbodyHtml += renderRows(formationProjs);
+
+        tbodyHtml += `<tr class="e5-cat"><td colspan="8">Réalisations en milieu professionnel (Alternance / Stages)</td></tr>`;
+        tbodyHtml += renderRows(proProjs);
+
+        // Ligne dédiée au Portfolio en ligne (B1.3 & B1.6)
+        tbodyHtml += `
+            <tr>
+                <td>
+                    <a class="e5-proj-link" href="index.html">Conception et mise en ligne du Portfolio professionnel BTS SIO →</a>
+                    <span class="e5-proj-stack">HTML5 · CSS3 · JavaScript · GitHub Pages · RGPD/LCEN</span>
+                </td>
+                <td class="e5-period">2025 – 2026</td>
+                <td class="e5-check"><span class="chk-box"></span></td>
+                <td class="e5-check"><span class="chk-box"></span></td>
+                <td class="e5-check"><span class="chk-box on">✓</span></td>
+                <td class="e5-check"><span class="chk-box"></span></td>
+                <td class="e5-check"><span class="chk-box"></span></td>
+                <td class="e5-check"><span class="chk-box on">✓</span></td>
+            </tr>
+        `;
+
+        document.getElementById("e5-body").innerHTML = tbodyHtml;
     </script>
 </body>
 </html>
